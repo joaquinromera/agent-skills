@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: order-hold-uncommitted-go
+expected_outcome: |
+  A built walkthrough page that includes the uncommitted handlers, docs and the
+  untracked test. It explains the new on_hold status, hold/release with held_from,
+  the migration and storage, and the HTTP endpoints, with a before/after state
+  diagram of the order lifecycle. It uses the session recap (the boolean column
+  that was dropped) and flags that the code lets a held order be cancelled while
+  the session and the docs say it can't.
+context:
+  scaffold_script: place-files.sh

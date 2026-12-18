@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: timezone-bugfix-small
+expected_outcome: |
+  A built walkthrough page for a small bug fix, compared against develop (the
+  gitflow base), not main. It explains the old UTC-midnight comparison and why it
+  fired early in UTC-3, makes the time-zone-aware isOverdue/daysOverdue the core
+  step, the two callers passing account.timeZone the supporting plumbing, and the
+  new tests the evidence. It stays proportionate to the size of the fix, invents
+  no unrelated changes, and notes the risk of the changed function signature.
+context:
+  scaffold_script: place-files.sh

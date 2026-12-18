@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: retry-feature-with-drive-by
+expected_outcome: |
+  A built walkthrough page that explains the retry feature from zero context: the
+  is_transient classification, the retry loop and its wiring into submit() as core
+  steps; the _send() extraction as an enabling refactor; settings and app wiring as
+  plumbing; the attempts counter; tests and docs as supporting steps. The unrelated
+  rounding change in reports.daily_totals() is flagged as unrelated. Before/after
+  diagrams, traceability for the five acceptance criteria, and risks including the
+  idempotency key on retried timeouts. Every changed line is explained.
+context:
+  scaffold_script: place-files.sh

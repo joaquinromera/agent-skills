@@ -1,0 +1,55 @@
+/* Diagram cards with before/after panes, their legend, and the full-screen viewer. */
+.diagram { margin: 18px 0 26px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow); overflow: hidden; }
+.diagram-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 9px 14px; background: var(--surface-2); border-bottom: 1px solid var(--border); }
+.diagram-title { flex: 1; min-width: 160px; font-weight: 650; }
+.diagram-kind { font-size: 11.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--text-3); }
+.mode-tabs { display: inline-flex; border: 1px solid var(--border-strong); border-radius: 8px; overflow: hidden; }
+.mode-tabs button { padding: 4px 11px; border: 0; background: var(--surface); color: var(--text-2); font-size: 13px; cursor: pointer; }
+.mode-tabs button + button { border-left: 1px solid var(--border-strong); }
+.mode-tabs button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+
+.diagram-body { display: grid; }
+.diagram[data-mode="both"] .diagram-body { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.diagram[data-mode="before"] .pane.after,
+.diagram[data-mode="after"] .pane.before { display: none; }
+.diagram[data-mode="both"] .pane.after { border-left: 1px solid var(--border); }
+.pane { min-width: 0; padding: 14px; }
+.pane-label { margin-bottom: 8px; font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.pane.before .pane-label { color: var(--text-3); }
+.pane.after .pane-label { color: var(--accent); }
+.pane-svg { min-height: 48px; overflow-x: auto; text-align: center; }
+.pane-svg svg { max-width: 100%; height: auto; }
+.pane-svg.is-pending::after { content: "Rendering diagram…"; color: var(--text-3); font-size: 13px; }
+.diagram-error { text-align: left; padding: 10px 12px; border-radius: 8px; font-size: 13px; color: var(--danger); background: var(--danger-soft); border: 1px solid var(--danger); }
+.diagram-error pre { max-height: 240px; overflow: auto; white-space: pre-wrap; font: 12px/1.45 var(--mono); color: var(--text-2); }
+
+.diagram-foot { display: grid; gap: 6px; padding: 10px 14px 12px; border-top: 1px solid var(--border); }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12.5px; color: var(--text-2); }
+.legend span::before {
+  content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 6px; vertical-align: -2px;
+  border-radius: 3px; border: 2px solid;
+}
+.legend .added::before { background: rgb(22 163 74 / 18%); border-color: #16a34a; }
+.legend .removed::before { background: rgb(220 38 38 / 14%); border-color: #dc2626; border-style: dashed; }
+.legend .changed::before { background: rgb(217 119 6 / 18%); border-color: #d97706; }
+.legend .focus::before { border-color: #2563eb; }
+.diagram-caption { font-size: 14px; color: var(--text-2); }
+.diagram-caption .md { max-width: none; }
+
+.diagram[data-mode="both"].stacked .diagram-body { grid-template-columns: minmax(0, 1fr); }
+.diagram[data-mode="both"].stacked .pane.after { border-left: 0; border-top: 1px solid var(--border); }
+
+@media (max-width: 1180px) {
+  .diagram[data-mode="both"] .diagram-body { grid-template-columns: minmax(0, 1fr); }
+  .diagram[data-mode="both"] .pane.after { border-left: 0; border-top: 1px solid var(--border); }
+}
+
+.lightbox { position: fixed; inset: 0; z-index: 50; display: flex; flex-direction: column; background: rgb(8 10 14 / 80%); }
+.lightbox[hidden] { display: none; }
+.lightbox-bar { display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: var(--surface); border-bottom: 1px solid var(--border); }
+.lightbox-title { flex: 1; font-weight: 650; }
+.zoom-level { min-width: 48px; text-align: center; font-size: 13px; color: var(--text-2); }
+.lightbox-stage { flex: 1; display: flex; align-items: flex-start; gap: 24px; padding: 24px; overflow: auto; }
+.lightbox-stage .pane { flex: none; border-radius: var(--radius); background: var(--surface); }
+.lightbox-stage .pane-svg { overflow: visible; }
+.lightbox-stage svg { max-width: none !important; height: auto; }

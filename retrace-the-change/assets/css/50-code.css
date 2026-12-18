@@ -1,0 +1,35 @@
+/* Code references: file header and hunk tables with inline notes. */
+.code-ref { margin: 14px 0 22px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow); overflow: hidden; }
+.code-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 9px 14px; font-size: 13px; background: var(--surface-2); border-bottom: 1px solid var(--border); }
+.code-path { font: 600 13px var(--mono); word-break: break-all; }
+.code-stats .plus { color: var(--add-text); font-weight: 600; }
+.code-stats .minus { color: var(--del-text); font-weight: 600; }
+.code-scope { color: var(--text-3); }
+.code-caption { padding: 10px 14px 4px; font-size: 14px; color: var(--text-2); max-width: none; }
+.code-empty { padding: 12px 14px; font-size: 13.5px; color: var(--text-3); }
+.hunk-wrap { overflow-x: auto; }
+
+table.hunk { width: 100%; border-collapse: collapse; font: 12.5px/1.55 var(--mono); }
+.hunk caption {
+  caption-side: top; padding: 5px 14px; text-align: left; font-size: 12px; color: var(--text-3);
+  background: var(--surface-2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+}
+.hunk-wrap > table.hunk:first-child caption { border-top: 0; }
+.hunk td { padding: 0 10px; vertical-align: top; white-space: pre; }
+.hunk td.no { width: 1%; min-width: 46px; padding: 0 8px; text-align: right; color: var(--text-3); user-select: none; }
+.hunk td.mark { width: 1%; padding: 0 4px; color: var(--text-3); user-select: none; }
+.hunk td.src { width: 100%; tab-size: 4; }
+.hunk tr.add { background: var(--add-bg); }
+.hunk tr.add td.no { background: var(--add-strong); }
+.hunk tr.add td.mark { color: var(--add-text); }
+.hunk tr.del { background: var(--del-bg); }
+.hunk tr.del td.no { background: var(--del-strong); }
+.hunk tr.del td.mark { color: var(--del-text); }
+.hunk tr.meta td { color: var(--text-3); font-style: italic; }
+.hunk tr.has-note td.src { box-shadow: inset 3px 0 0 var(--note-border); }
+.hunk tr.note td { padding: 6px 14px 10px 112px; white-space: normal; background: var(--surface); }
+.note-box { padding: 8px 12px; border-radius: 8px; background: var(--note-bg); border: 1px solid var(--note-border); font: 13.5px/1.5 var(--font); color: var(--text); }
+.note-box .md { max-width: none; }
+.hunk:not(.unfolded) tr.fold { display: none; }
+.hunk tr.fold-toggle td { padding: 6px; text-align: center; background: var(--surface-2); font-family: var(--font); }
+.hljs { background: transparent !important; }

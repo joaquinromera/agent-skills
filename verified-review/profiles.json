@@ -1,0 +1,47 @@
+{
+  "roles": {
+    "context": "the context subagent that reads links and docs",
+    "first-pass": "the subagent that runs the built-in code-review",
+    "deep-dive": "one subagent per hard spot",
+    "validator": "a finding's first validation (low findings share one)",
+    "validator-retry": "the one retry of a finding left unresolved",
+    "survivor": "first validation of a finding two earlier reviews confirmed or left unresolved",
+    "survivor-retry": "the retry of such a finding",
+    "codex": "the Codex adversarial review (model only: the companion takes no effort)"
+  },
+  "profiles": {
+    "deep": {
+      "about": "Most thorough and most expensive: deep dives and every retry at max.",
+      "context": {},
+      "first-pass": {},
+      "deep-dive": {"effort": "max"},
+      "validator": {"effort": "high"},
+      "validator-retry": {"effort": "max"},
+      "survivor": {"effort": "high"},
+      "survivor-retry": {"effort": "max"},
+      "codex": {"model": "gpt-6.2-astra"}
+    },
+    "balanced": {
+      "about": "Everything at high; only a survivor's retry goes to xhigh. Nothing at max.",
+      "context": {"effort": "high"},
+      "first-pass": {"effort": "high"},
+      "deep-dive": {"effort": "high"},
+      "validator": {"effort": "high"},
+      "validator-retry": {"effort": "high"},
+      "survivor": {"effort": "high"},
+      "survivor-retry": {"effort": "xhigh"},
+      "codex": {"model": "gpt-6.2-astra"}
+    },
+    "cheap": {
+      "about": "Sonnet at high; Opus at high only for deep dives, retries and survivors.",
+      "context": {"model": "sonnet", "effort": "high"},
+      "first-pass": {"model": "sonnet", "effort": "high"},
+      "deep-dive": {"model": "opus", "effort": "high"},
+      "validator": {"model": "sonnet", "effort": "high"},
+      "validator-retry": {"model": "opus", "effort": "high"},
+      "survivor": {"model": "opus", "effort": "high"},
+      "survivor-retry": {"model": "opus", "effort": "high"},
+      "codex": {"model": "gpt-6.2-sol"}
+    }
+  }
+}

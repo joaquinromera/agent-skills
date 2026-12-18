@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{OTC_TITLE}}</title>
+<link rel="stylesheet" id="hljs-light" href="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.11.1/styles/github.min.css">
+<link rel="stylesheet" id="hljs-dark" href="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.11.1/styles/github-dark.min.css" media="not all">
+<style>
+{{OTC_CSS}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn" id="menu-toggle" type="button" aria-label="Show chapters">☰</button>
+  <div class="topbar-title" id="topbar-title"></div>
+  <div class="progress" title="Steps you marked as understood">
+    <div class="progress-bar"><span id="progress-fill"></span></div>
+    <span id="progress-label"></span>
+  </div>
+  <button class="text-btn" id="layout-toggle" type="button">One page</button>
+  <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch light or dark">◐</button>
+</header>
+<div class="layout">
+  <nav class="sidebar" id="sidebar" aria-label="Chapters"></nav>
+  <main class="content" id="content"></main>
+</div>
+<div class="lightbox" id="lightbox" hidden>
+  <div class="lightbox-bar">
+    <span class="lightbox-title"></span>
+    <button class="icon-btn" type="button" data-zoom="out" aria-label="Zoom out">−</button>
+    <span class="zoom-level">100%</span>
+    <button class="icon-btn" type="button" data-zoom="in" aria-label="Zoom in">+</button>
+    <button class="text-btn" type="button" data-zoom="fit">Fit</button>
+    <button class="text-btn" type="button" data-close>Close</button>
+  </div>
+  <div class="lightbox-stage"></div>
+</div>
+<pre id="render-report" hidden></pre>
+<noscript>This walkthrough needs JavaScript.</noscript>
+<script type="application/json" id="tour-data">{{OTC_DATA}}</script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.11.1/highlight.min.js"></script>
+<script>
+{{OTC_JS}}
+</script>
+</body>
+</html>
